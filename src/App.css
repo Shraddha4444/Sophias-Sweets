@@ -1,0 +1,79 @@
+/* Bold for Headers */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('./assets/fonts/Fredoka-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Regular for Body Text */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('./assets/fonts/Fredoka-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Light for subtle details */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('./assets/fonts/Fredoka-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+/* 2. BAKERY DESIGN TOKENS */
+:root {
+  --bg-cream: #FFF8F0;      /* Warm Dough background */
+  --bg-paper: #ffffff;      /* Clean White for cards */
+  --accent: #D2691E;        /* Chocolate/Cinnamon */
+  --accent-secondary: #FFB7B2; /* Soft Strawberry Pink */
+  --text-primary: #4A3B32;  /* Dark Espresso text */
+  --text-muted: #8D7B68;    /* Light brown text */
+  --border-soft: #E6D5C3;   /* Soft cookie border */
+}
+
+/* 3. BASE RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  font-family: 'Fredoka', sans-serif; 
+  line-height: 1.6;
+  background-image: radial-gradient(circle at 50% 50%, #fffbf5 0%, #fff0e0 100%);
+}
+
+h1, h2, h3 {
+  font-family: 'Fredoka', sans-serif; 
+  font-weight: 700; 
+  letter-spacing: 0px; 
+  text-transform: capitalize; 
+  color: var(--accent);
+}
+
+/* 4. UTILITIES */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+   width: 10px; 
+}
+::-webkit-scrollbar-track {
+   background: var(--bg-cream); 
+}
+::-webkit-scrollbar-thumb { 
+  background: var(--accent); 
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A0522D; 
+}

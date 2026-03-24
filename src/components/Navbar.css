@@ -1,0 +1,220 @@
+.navbar {
+  width: 100%;
+  height: 90px; 
+  position: sticky; 
+  top: 0;
+  z-index: 1000;
+  
+  /* GLASS EFFECT */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  
+  display: flex;
+  align-items: center;
+}
+
+/* WIDER CONTAINER (The $60 Look) */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  width: 90%; 
+  max-width: 1400px; /* Spreads out nicely on big screens */
+  margin: 0 auto;
+}
+
+/* --- LOGO --- */
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: 'Fredoka', sans-serif;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+  z-index: 1002; /* Keeps logo above mobile menu */
+}
+
+.nav-logo span {
+  color: var(--accent);
+}
+
+/* --- CENTER LINKS (Desktop) --- */
+.nav-links {
+  display: flex;
+  gap: 3.5rem;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: var(--text-muted); /* Grey on desktop */
+  font-weight: 600;
+  font-size: 1.05rem;
+  position: relative;
+  transition: color 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--accent);
+}
+
+/* Underline Animation */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after, .nav-item.active::after {
+  width: 100%;
+}
+
+/* --- RIGHT ACTIONS --- */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Cart Icon */
+.cart-icon {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  position: relative;
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.cart-icon:hover {
+  transform: scale(1.1);
+  color: var(--accent);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--accent);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Button */
+.btn-nav {
+  padding: 0.7rem 1.8rem;
+  background-color: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(210, 105, 30, 0.2);
+}
+
+.btn-nav:hover {
+  background-color: var(--accent-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(210, 105, 30, 0.3);
+}
+
+/* --- MOBILE TOGGLE (Hidden by default) --- */
+.mobile-toggle {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  margin-left: 1rem;
+}
+
+.mobile-btn { display: none; }
+
+
+/*MOBILE RESPONSIVENESS (Max-Width: 900px) */
+
+@media (max-width: 900px) {
+  
+  .nav-container {
+    width: 95%; /* Use full width */
+    padding: 0 10px;
+  }
+
+  .nav-logo {
+    font-size: 1.4rem; /* Shrink logo */
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    gap: 0.5rem; /* Tighten gap */
+  }
+
+  /* 2. Show Mobile Controls */
+  .mobile-toggle { 
+    display: block; 
+    margin-left: 0.5rem;
+    font-size: 1.4rem;
+  }
+  
+  .desktop-btn { display: none; } /* Hide desktop button */
+
+  /* 3. THE MENU DRAWER (Hidden by default) */
+  .nav-links {
+    position: fixed;
+    top: 90px; /* Height of navbar */
+    right: 0;
+    width: 70%; /* Covers 70% of screen */
+    height: 100vh;
+    background-color: #ffffff; /* Solid White */
+    
+    display: flex; /*  Must be flex to show items */
+    flex-direction: column;
+    align-items: center;
+    padding-top: 3rem;
+    gap: 2rem;
+    
+    border-left: 1px solid #eee;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    
+    /* Start OFF-SCREEN to the right */
+    transform: translateX(100%); 
+    transition: transform 0.3s ease-in-out;
+    z-index: 999;
+  }
+
+  /* SHOW MENU WHEN ACTIVE */
+  .nav-links.active {
+    transform: translateX(0); /* Slide it back in! */
+  }
+
+  /* 5. Make links visible and big */
+  .nav-item {
+    font-size: 1.3rem;
+    color: #222;
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .mobile-btn {
+    display: block;
+    margin-top: 1rem;
+  }
+}

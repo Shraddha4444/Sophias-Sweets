@@ -1,0 +1,171 @@
+.cart-app-wrapper {
+  background-color: #f4f6fb;
+  min-height: 100vh;
+  padding-bottom: 20px;
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* HEADER */
+.cart-header {
+  background: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.back-btn { font-size: 1.2rem; color: #333; display: flex; align-items: center; }
+.cart-header h1 { font-size: 1.3rem; margin: 0; color: #222; }
+
+/* --- 2. LAYOUT CONTAINER --- */
+.cart-grid-layout {
+  padding: 1rem;
+  max-width: 600px; /* Default for mobile */
+  margin: 0 auto;
+}
+
+/* SHARED CARD STYLE */
+.app-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* DELIVERY CARD */
+.delivery-card {
+  display: flex; align-items: center; gap: 1rem;
+  background: linear-gradient(to right, #ffffff, #fffbf5);
+}
+
+.delivery-icon-box {
+  background: #e4f0d5; 
+  color: #5a9c22; 
+  width: 45px; height: 45px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+
+.delivery-text h4 { margin: 0; font-size: 1.1rem; color: #222; }
+.delivery-text p { margin: 0; font-size: 0.85rem; color: #666; }
+
+/* ITEM CARD */
+.item-card {
+  display: flex; align-items: center; gap: 1rem; position: relative;
+}
+
+.item-img-box img {
+  width: 90px; height: 90px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #eee;
+}
+
+.item-details { flex: 1; }
+.item-details h3 { margin: 0 0 4px 0; font-size: 1rem; color: #333; }
+.item-unit { margin: 0 0 6px 0; font-size: 0.8rem; color: #888; }
+span.current-price { font-weight: 700; color: #222; font-size: 1.1rem; }
+
+/* ZEPTO COUNTER */
+.zepto-counter {
+  display: flex; align-items: center;
+  background-color: var(--accent);
+  border-radius: 8px;
+  padding: 4px 6px;
+  height: 36px;
+  min-width: 90px;
+  justify-content: space-between;
+  box-shadow: 0 4px 10px rgba(210, 105, 30, 0.2);
+}
+
+.counter-btn {
+  background: transparent; border: none; color: white;
+  font-size: 0.8rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 100%;
+}
+
+.counter-val { color: white; font-weight: 700; font-size: 1rem; }
+
+/* BILL CARD */
+.bill-header { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; color: #222; }
+.bill-header h3 { margin: 0; font-size: 1rem; }
+.bill-row { display: flex; justify-content: space-between; margin-bottom: 0.8rem; font-size: 0.95rem; color: #555; }
+.bill-divider { border-top: 1px dashed #ddd; margin: 1rem 0; }
+.grand-total { font-weight: 800; color: #222; font-size: 1.1rem; }
+
+/* CHECKOUT BUTTON (Shared Style) */
+.btn-proceed {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3);
+  justify-content: center;
+  text-decoration: none;
+}
+
+.desktop-only-btn { display: none; width: 100%; margin-top: 1.5rem; }
+
+/* EMPTY CART */
+.empty-cart-container {
+  min-height: 80vh; display: flex; justify-content: center; align-items: center; background: #f4f6fb;
+}
+.empty-cart-content { text-align: center; }
+.empty-icon { width: 150px; opacity: 0.8; margin-bottom: 1rem; }
+.btn-browse {
+  display: inline-block; margin-top: 1rem; padding: 12px 30px;
+  background: var(--accent); color: white; text-decoration: none;
+  border-radius: 50px; font-weight: 700;
+}
+
+.footer-spacer { height: 80px; } 
+
+.sticky-pay-footer {
+  position: fixed; bottom: 0; left: 0; width: 100%;
+  background: white; padding: 1rem 1.5rem;
+  box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 1000; box-sizing: border-box;
+}
+
+.pay-info { display: flex; flex-direction: column; }
+.total-label { font-size: 0.7rem; color: #888; font-weight: 700; letter-spacing: 1px; }
+.total-amount { font-size: 1.3rem; font-weight: 800; color: #222; }
+
+/* DESKTOP RESPONSIVENESS (The Magic Fix)*/
+@media (min-width: 900px) {
+  /* 1. Expand Layout Width */
+  .cart-grid-layout {
+    max-width: 1200px; /* Wide desktop container */
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* Items take 60%, Bill takes 40% */
+    gap: 2rem;
+    align-items: start; /* Align to top */
+  }
+
+  /* 2. Make Bill Section Sticky */
+  .cart-right-section {
+    position: sticky;
+    top: 100px; /* Sticks below header */
+  }
+
+  /* 3. Hide Mobile Elements */
+  .footer-spacer { display: none; }
+  .mobile-only-flex { display: none !important; }
+
+  /* 4. Show Desktop Checkout Button */
+  .desktop-only-btn { display: flex !important; }
+}

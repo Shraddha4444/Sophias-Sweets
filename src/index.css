@@ -1,0 +1,79 @@
+body, html {
+  width: 100%;
+  overflow-x: hidden; /* Prevents side-scrolling */
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  width: 100%;
+  overflow-x: hidden; /* Ensures the React app doesn't overflow either */
+}
+
+
+
+:root {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  
+  /* Ensure the app takes full width */
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100%;
+  display: block; 
+}
+
+
+/* Ensure images don't overflow */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+@media (max-width: 900px) {
+
+  /* 1. Force ALL Grids to Center */
+  .steps-grid, 
+  .grid-container, 
+  .recipes-grid, 
+  .reviews-grid, 
+  .menu-grid,
+  .cart-grid {
+    justify-content: center !important; /* Force items to center */
+    padding-left: 0 !important; /* Remove any accidental left padding */
+    padding-right: 0 !important;
+  }
+
+  
+  .step-card, 
+  .home-card, 
+  .recipe-card, 
+  .menu-item,
+  .cart-item {
+    width: 100% !important;
+    max-width: 400px !important; /* Stop them from getting too wide */
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  
+  .container {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    width: 100% !important;
+    box-sizing: border-box; 
+  }
+
+  
+  body, #root, .App {
+    overflow-x: hidden;
+    width: 100%;
+  }
+}
